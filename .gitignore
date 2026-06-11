@@ -9,6 +9,7 @@ yarn-error.log*
 .env.local
 .env.production
 .env.*.local
+k8s/secrets.yml
 
 # OS & Editor
 .DS_Store

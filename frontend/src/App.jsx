@@ -12,7 +12,7 @@ export default function App() {
   const fetchNotes = async () => {
     setLoading(true);
     try {
-      const { data } = await axios.get('http://localhost:3000/api/notes');
+      const { data } = await axios.get('/api/notes');
       setNotes(data);
     } catch (err) {
       console.error('Failed to fetch notes:', err);
@@ -36,9 +36,9 @@ export default function App() {
     setLoading(true);
     try {
       if (isEditing) {
-        await axios.put(`http://localhost:3000/api/notes/${form.id}`, form);
+        await axios.put(`/api/notes/${form.id}`, form);
       } else {
-        await axios.post('http://localhost:3000/api/notes', form);
+        await axios.post('/api/notes', form);
       }
       setForm({ id: null, title: '', content: '' });
       setIsEditing(false);
@@ -59,7 +59,7 @@ export default function App() {
   const handleDelete = async (id) => {
     if (!confirm('Delete this note?')) return;
     try {
-      await axios.delete(`http://localhost:3000/api/notes/${id}`);
+      await axios.delete(`/api/notes/${id}`);
       fetchNotes();
     } catch (err) {
       console.error('Failed to delete note:', err);

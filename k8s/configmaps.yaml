@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: note-app
+data:
+  DB_HOST: db-service
+  DB_PORT: "5432"
+  PORT: "3000"
+  VITE_API_URL: "/api"
+
